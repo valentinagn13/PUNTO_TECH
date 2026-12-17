@@ -156,7 +156,7 @@ Son **dos proyectos de Vercel**: primero la API y luego la tienda, que usa la UR
 ### 1. API (este repositorio)
 
 1. En Vercel: **Add New → Project** → importa `PUNTO_TECH`.
-2. **Root Directory: `api`**. Vercel reconoce Fastify solo (entrada `src/server.ts`); no hace falta cambiar los comandos.
+2. **Root Directory: `api`**. Vercel reconoce Fastify solo y usa `api/index.ts` como entrada (en local se usa `src/server.ts`); no hace falta cambiar los comandos.
 3. **Environment Variables** (las mismas del `.env`, con estos valores de producción). `NODE_ENV` no hace falta: en Vercel la API ya funciona en modo producción.
 
    | Variable | Valor |

@@ -4,7 +4,10 @@ import { z } from 'zod';
 
 const esquema = z.object({
   // En Vercel es producción aunque no se defina (cookies seguras, logs en nivel info).
-  NODE_ENV: z.enum(['development', 'production', 'test']).default(process.env.VERCEL ? 'production' : 'development'),
+  NODE_ENV: z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z.enum(['development', 'production', 'test']).default(process.env.VERCEL ? 'production' : 'development'),
+  ),
   HOST: z.string().default('0.0.0.0'),
   PORT: z.coerce.number().int().positive().default(4000),
   DATABASE_URL: z.string().min(1, 'Falta DATABASE_URL (cadena de conexión de PostgreSQL)'),
