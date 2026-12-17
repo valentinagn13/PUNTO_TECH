@@ -157,11 +157,10 @@ Son **dos proyectos de Vercel**: primero la API y luego la tienda, que usa la UR
 
 1. En Vercel: **Add New → Project** → importa `PUNTO_TECH`.
 2. **Root Directory: `api`**. Vercel reconoce Fastify solo (entrada `src/server.ts`); no hace falta cambiar los comandos.
-3. **Environment Variables** (las mismas del `.env`, con estos valores de producción):
+3. **Environment Variables** (las mismas del `.env`, con estos valores de producción). `NODE_ENV` no hace falta: en Vercel la API ya funciona en modo producción.
 
    | Variable | Valor |
    |---|---|
-   | `NODE_ENV` | `production` |
    | `DATABASE_URL` | Supabase → **Connect → Transaction pooler** (puerto **6543**). Las funciones sin servidor abren muchas conexiones cortas y el *transaction pooler* está hecho para eso. |
    | `DB_POOL_MAX` | `3` |
    | `JWT_SECRET`, `INTERNAL_API_KEY` | claves nuevas para producción (ver comandos en `.env.example`) |
