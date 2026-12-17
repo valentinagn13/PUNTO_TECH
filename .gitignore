@@ -1,0 +1,22 @@
+# Secretos: nunca subir al repositorio
+.env
+.env.*
+!.env.example
+
+# Dependencias y builds
+node_modules/
+dist/
+.next/
+out/
+coverage/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Este repositorio es el backend (api + database). El frontend (web/) vive en
+# su propio repositorio: PUNTO_TECH_STORE.
+/web/
+.vscode/
+.vercel/
